@@ -1,0 +1,16 @@
+[Unit]
+Description=Project Whack-a-Mole verified SQLite backup
+After=whackamole-api.service
+
+[Service]
+Type=oneshot
+User=whackamole
+Group=whackamole
+WorkingDirectory=/opt/whackamole
+EnvironmentFile=/etc/whackamole.env
+ExecStart=/opt/whackamole/.venv/bin/python /opt/whackamole/scripts/backup.py --once
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/whackamole /var/backups/whackamole /var/log/whackamole
+

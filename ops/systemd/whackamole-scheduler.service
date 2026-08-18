@@ -1,0 +1,23 @@
+[Unit]
+Description=Project Whack-a-Mole Scheduler
+After=network-online.target whackamole-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=whackamole
+Group=whackamole
+WorkingDirectory=/opt/whackamole
+EnvironmentFile=/etc/whackamole.env
+ExecStart=/opt/whackamole/.venv/bin/python -m whackamole.run_scheduler
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=40
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/whackamole /var/log/whackamole
+
+[Install]
+WantedBy=multi-user.target
+

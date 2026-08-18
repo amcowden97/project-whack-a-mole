@@ -1,0 +1,115 @@
+name: whackamole
+
+x-app: &app
+  build:
+    context: .
+  image: whackamole:${WHACKAMOLE_IMAGE_TAG:-latest}
+  env_file:
+    - ${WHACKAMOLE_ENV_FILE:-.env}
+  environment:
+    WHACKAMOLE_ENV: production
+    WHACKAMOLE_DATABASE: /data/whackamole.db
+    BACKUP_DIRECTORY: /backups
+  volumes:
+    - app_data:/data
+  restart: unless-stopped
+  init: true
+  stop_grace_period: 40s
+  read_only: true
+  tmpfs:
+    - /tmp:size=32m,mode=1777
+  security_opt:
+    - no-new-privileges:true
+  logging:
+    driver: json-file
+    options:
+      max-size: ${DOCKER_LOG_MAX_SIZE:-10m}
+      max-file: ${DOCKER_LOG_MAX_FILES:-5}
+
+services:
+  api:
+    <<: *app
+    command:
+      - uvicorn
+      - whackamole.api.app:app
+      - --host=0.0.0.0
+      - --port=8000
+      - --proxy-headers
+      - --forwarded-allow-ips=*
+      - --timeout-graceful-shutdown=30
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-m", "whackamole.healthcheck", "api"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  scheduler:
+    <<: *app
+    command: ["python", "-m", "whackamole.run_scheduler"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "whackamole.healthcheck", "scheduler"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  backup:
+    <<: *app
+    command: ["python", "/app/scripts/backup.py"]
+    volumes:
+      - app_data:/data
+      - backup_data:/backups
+    depends_on:
+      api:
+        condition: service_healthy
+
+  restore:
+    <<: *app
+    profiles: ["tools"]
+    entrypoint: ["python", "-m", "scripts.restore"]
+    command: ["--help"]
+    volumes:
+      - app_data:/data
+      - backup_data:/backups
+    restart: "no"
+
+  caddy:
+    image: caddy:2.10-alpine
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./ops/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./docs:/srv/site:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: ${DOCKER_LOG_MAX_SIZE:-10m}
+        max-file: ${DOCKER_LOG_MAX_FILES:-5}
+
+volumes:
+  app_data:
+  backup_data:
+  caddy_data:
+  caddy_config:

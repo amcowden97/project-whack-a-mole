@@ -1,0 +1,29 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$PUBLIC_DOMAIN} {
+	encode zstd gzip
+
+	@api path /areas* /maintenance-items* /health* /recovery-recommendations* /messaging* /sms* /openapi.json /docs* /redoc*
+	reverse_proxy @api api:8000 {
+		health_uri /health/ready
+		lb_try_duration 5s
+	}
+
+	root * /srv/site
+	file_server
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}
+

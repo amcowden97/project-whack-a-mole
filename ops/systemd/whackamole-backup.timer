@@ -1,0 +1,12 @@
+[Unit]
+Description=Run Project Whack-a-Mole backup daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=15m
+Unit=whackamole-backup.service
+
+[Install]
+WantedBy=timers.target
+

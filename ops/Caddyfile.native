@@ -1,0 +1,15 @@
+{
+	email REPLACE_WITH_ACME_EMAIL
+}
+
+REPLACE_WITH_PUBLIC_DOMAIN {
+	encode zstd gzip
+	@api path /areas* /maintenance-items* /health* /recovery-recommendations* /messaging* /sms* /openapi.json /docs* /redoc*
+	reverse_proxy @api 127.0.0.1:8000 {
+		health_uri /health/ready
+	}
+	root * /opt/whackamole/docs
+	file_server
+	log
+}
+
