@@ -159,7 +159,7 @@ def verify_live(base_url: str, timeout: float = 15.0) -> list[str]:
     expected = {
         "index.html": "Project Whack-a-Mole",
         "privacy.html": "Privacy Policy",
-        "terms.html": "SMS Terms &amp; Conditions",
+        "terms.html": "SMS Terms & Conditions",
     }
     context = ssl.create_default_context()
     for path, marker in expected.items():

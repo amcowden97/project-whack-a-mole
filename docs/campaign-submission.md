@@ -30,13 +30,13 @@ Confirm every campaign value and deploy the `docs/` site over public HTTPS befor
 
 - [x] Confirm the SMS number and monitored support email in `site-config.js`.
 - [ ] Set the six compliance environment variables documented in the root README to the same public values.
-- [ ] Deploy `docs/` and confirm all three pages are publicly accessible without login over HTTPS.
-- [ ] Regenerate `campaign-assets/opt-in-page.png` from the deployed or final local page.
-- [ ] Confirm the screenshot, message flow, keyword messages, and live site all use identical wording and frequency.
+- [x] Deploy `docs/` and confirm all three pages are publicly accessible without login over HTTPS.
+- [x] Regenerate `campaign-assets/opt-in-page.png` from the deployed live page.
+- [x] Confirm the screenshot, message flow, keyword messages, and live site all use identical wording and frequency.
 - [ ] Configure the Twilio Messaging Service webhook and Advanced Opt-Out keywords. Do not add YES as a Twilio opt-in keyword; the application uses YES as the second confirmation step.
 - [ ] Submit the registered legal brand name—not merely the product name—where Twilio requests business identity.
-- [ ] Verify at least two representative samples identify the sender and show the opt-out mechanism.
-- [ ] Retain the final disclosure version and deployed policy text used for each consent event.
-- [ ] Run `python scripts/verify_campaign.py --env-file .env.example --live-base-url https://amcowden97.github.io/project-whack-a-mole/` and retain the passing output.
+- [x] Verify at least two representative samples identify the sender and show the opt-out mechanism.
+- [x] Retain the final disclosure version and deployed policy text used for each consent event.
+- [x] Run `python scripts/verify_campaign.py --env-file .env.example --live-base-url https://amcowden97.github.io/project-whack-a-mole/` and retain the passing output.
 
 This worksheet is operational guidance, not legal advice. Carrier approval is determined by Twilio and The Campaign Registry, and applicable consent/privacy law depends on deployment and recipients.

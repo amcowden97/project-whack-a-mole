@@ -1,27 +1,27 @@
 # Public website and Twilio submission checklist
 
-Last reviewed: August 17, 2026
+Last reviewed: August 18, 2026 UTC
 
 ## Current status
 
-**Ready for publication verification.** The source pages and SMS implementation are aligned, and the real Twilio number and monitored support email are configured. The public GitHub repository exists; live Pages verification is the remaining publication step.
+**Published and verified.** The source pages and SMS implementation are aligned, the real Twilio number and monitored support email are configured, and all public resources passed live HTTPS verification.
 
-Planned repository: `https://github.com/amcowden97/project-whack-a-mole`
+Repository: `https://github.com/amcowden97/project-whack-a-mole`
 
-Planned Pages origin: `https://amcowden97.github.io/project-whack-a-mole/`
+Pages origin: `https://amcowden97.github.io/project-whack-a-mole/`
 
 | Check | Status | Evidence or remaining action |
 |---|---|---|
-| Landing CTA content | Ready in source | Project name, START, number location, exact frequency, rates, HELP, STOP, and both policy links are above the fold. |
-| Privacy Policy content | Ready in source | Collection, use, mobile-data non-sharing, frequency, rates, HELP, STOP, and contact sections are present. |
-| Terms content | Ready in source | Service, frequency, HELP, STOP, carrier disclaimer, rates, liability, and contact sections are present. |
-| SMS implementation alignment | Ready in source | Brand, START/YES enrollment, frequency, HELP/STOP, and policy URLs are configuration-backed. Opt-in and HELP messages are capped by tests at 320 characters. |
+| Landing CTA content | Verified live | Project name, START, phone number, exact frequency, rates, HELP, STOP, and both policy links are above the fold. |
+| Privacy Policy content | Verified live | Collection, use, mobile-data non-sharing, frequency, rates, HELP, STOP, and contact sections are present. |
+| Terms content | Verified live | Service, frequency, HELP, STOP, carrier disclaimer, rates, liability, and contact sections are present. |
+| SMS implementation alignment | Verified | Brand, START/YES enrollment, frequency, HELP/STOP, and policy URLs are configuration-backed. Tests enforce the 320-character limit for opt-in and HELP messages. |
 | Real campaign number | Ready in source | `+18155975338` / `+1 (815) 597-5338` is consistent across the site, environment example, and campaign worksheet. |
 | Monitored support contact | Ready in source | `am.cowden.97@gmail.com` is consistent across the site and environment example. |
-| Public repository | Ready | `amcowden97/project-whack-a-mole` exists publicly and the authenticated account has administrator access. Source push remains pending. |
-| GitHub Pages | Blocked | Publish `main` → `/docs`, then enforce HTTPS. |
-| Public URL checks | Blocked | Landing, Privacy, and Terms must each return HTTP 200 without authentication. |
-| Live screenshot | Blocked | Capture `campaign-assets/opt-in-page.png` from the deployed URL after all values are final. |
+| Public repository | Verified | `amcowden97/project-whack-a-mole` is public with `main` as its default branch. |
+| GitHub Pages | Verified | GitHub reports `main` → `/docs`, legacy branch deployment, status `built`, and HTTPS enforcement enabled. |
+| Public URL checks | Verified | Landing, Privacy, and Terms each returned HTTP 200 over HTTPS without authentication. |
+| Live screenshot | Verified | `campaign-assets/opt-in-page.png` was captured from the deployed landing page at 1440 × 1200 and visually inspected. |
 
 ## Publication procedure
 
@@ -50,20 +50,19 @@ Planned Pages origin: `https://amcowden97.github.io/project-whack-a-mole/`
 
 ## Final verification record
 
-Complete this only after deployment.
-
 | Resource | Final URL | HTTP result | Verified UTC |
 |---|---|---|---|
-| Landing page | Pending | Pending | Pending |
-| Privacy Policy | Pending | Pending | Pending |
-| Terms & Conditions | Pending | Pending | Pending |
-| Public repository | Pending | Pending | Pending |
+| Landing page | `https://amcowden97.github.io/project-whack-a-mole/` | 200 | 2026-08-18 06:48:59Z |
+| Privacy Policy | `https://amcowden97.github.io/project-whack-a-mole/privacy.html` | 200 | 2026-08-18 06:48:59Z |
+| Terms & Conditions | `https://amcowden97.github.io/project-whack-a-mole/terms.html` | 200 | 2026-08-18 06:48:59Z |
+| Public repository | `https://github.com/amcowden97/project-whack-a-mole` | Public | 2026-08-18 06:48:59Z |
 
-- Repository visibility: Pending
-- Default branch: Pending
-- Pages source: Pending
-- HTTPS enforcement: Pending
-- Screenshot commit: Pending
+- Repository visibility: Public
+- Default branch: `main`
+- Pages source: `main:/docs`
+- Pages build type/status: `legacy` / `built`
+- HTTPS enforcement: Enabled
+- Screenshot: `campaign-assets/opt-in-page.png` in this verification commit
 
 ## Twilio Console actions
 
